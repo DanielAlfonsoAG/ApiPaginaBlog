@@ -55,7 +55,7 @@ public class SecurityConfig {
     }
 
     @Bean
-    CorsConfigurationSource cors(
+    UrlBasedCorsConfigurationSource cors(
             @Value("${app.cors.allowed-origin:https://pagina-blog-ebon.vercel.app}")
             String origin) {
 
