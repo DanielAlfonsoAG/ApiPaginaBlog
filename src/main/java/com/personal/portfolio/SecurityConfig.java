@@ -41,9 +41,9 @@ public class SecurityConfig {
     }
 
     @Bean
-    CorsConfigurationSource cors(@Value("${app.cors.allowed-origin:http://localhost:5173}") String origin) {
+    CorsConfigurationSource cors(@Value("${app.cors.allowed-origin:https://pagina-blog-g73fd9aqv-daniel-deploys1.vercel.app}") String origin) {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of(origin, "http://localhost:5173", "http://127.0.0.1:5173"));
+        config.setAllowedOrigins(List.of(origin, "https://pagina-blog-g73fd9aqv-daniel-deploys1.vercel.app"));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
         config.setAllowCredentials(false);
