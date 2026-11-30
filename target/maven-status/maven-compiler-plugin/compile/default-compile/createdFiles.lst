@@ -1,0 +1,5 @@
+com\personal\portfolio\PortfolioApplication.class
+com\personal\portfolio\Project.class
+com\personal\portfolio\SecurityConfig.class
+com\personal\portfolio\ProjectRepository.class
+com\personal\portfolio\ProjectController.class
