@@ -20,24 +20,38 @@ import java.util.List;
 
 @Configuration
 public class SecurityConfig {
+
     @Bean
     PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
     @Bean
-    UserDetailsService users(PasswordEncoder encoder,
-                             @Value("${ADMIN_USERNAME:danielalfonsoag@gmail.com}") String username,
-                             @Value("${ADMIN_PASSWORD:601591052AstayYuno*}") String password) {
-        return new InMemoryUserDetailsManager(User.withUsername(username).password(encoder.encode(password)).roles("ADMIN").build());
+    UserDetailsService users(
+            PasswordEncoder encoder,
+            @Value("${ADMIN_USERNAME:danielalfonsoag@gmail.com}") String username,
+            @Value("${ADMIN_PASSWORD}") String password) {
+        return new InMemoryUserDetailsManager(
+                User.withUsername(username)
+                        .password(encoder.encode(password))
+                        .roles("ADMIN")
+                        .build()
+        );
     }
 
     @Bean
     SecurityFilterChain security(HttpSecurity http) throws Exception {
-        return http.cors(Customizer.withDefaults()).csrf(csrf -> csrf.disable())
+        return http
+                .cors(Customizer.withDefaults())
+                .csrf(csrf -> csrf.disable())
                 .headers(headers -> headers.frameOptions(frame -> frame.deny()))
-                .authorizeHttpRequests(auth -> auth.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll().requestMatchers(HttpMethod.GET, "/api/projects", "/api/projects/**").permitAll().anyRequest().authenticated())
-                .httpBasic(Customizer.withDefaults()).build();
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/projects", "/api/projects/**").permitAll()
+                        .anyRequest().authenticated()
+                )
+                .httpBasic(Customizer.withDefaults())
+                .build();
     }
 
     @Bean
